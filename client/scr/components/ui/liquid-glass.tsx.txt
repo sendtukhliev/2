@@ -1,0 +1,71 @@
+import { cn } from "@/lib/utils";
+import { ReactNode } from "react";
+
+interface LiquidGlassProps {
+  children: ReactNode;
+  className?: string;
+  variant?: "default" | "button" | "card";
+}
+
+export function LiquidGlass({ children, className, variant = "default" }: LiquidGlassProps) {
+  const baseClasses = "glass-effect";
+  
+  const variantClasses = {
+    default: "",
+    button: "liquid-button",
+    card: "product-card",
+  };
+
+  return (
+    <div className={cn(baseClasses, variantClasses[variant], className)}>
+      {children}
+    </div>
+  );
+}
+
+interface LiquidButtonProps {
+  children: ReactNode;
+  className?: string;
+  onClick?: () => void;
+  disabled?: boolean;
+  type?: "button" | "submit" | "reset";
+  variant?: "primary" | "secondary";
+}
+
+export function LiquidButton({ 
+  children, 
+  className, 
+  onClick, 
+  disabled, 
+  type = "button",
+  variant = "primary"
+}: LiquidButtonProps) {
+  const baseClasses = "px-4 py-2 rounded-xl font-medium transition-all focus:outline-none focus:ring-2 focus:ring-primary/50 disabled:opacity-50 disabled:cursor-not-allowed";
+  
+  const variantClasses = {
+    primary: "liquid-button text-white",
+    secondary: "glass-effect text-tg-text hover:bg-white/20 dark:hover:bg-white/10",
+  };
+
+  return (
+    <button
+      type={type}
+      className={cn(baseClasses, variantClasses[variant], className)}
+      onClick={onClick}
+      disabled={disabled}
+    >
+      {children}
+    </button>
+  );
+}
+
+export function LiquidCard({ children, className, onClick }: LiquidGlassProps & { onClick?: () => void }) {
+  return (
+    <div 
+      className={cn("glass-effect rounded-2xl p-4 transition-all", onClick && "cursor-pointer product-card", className)}
+      onClick={onClick}
+    >
+      {children}
+    </div>
+  );
+}
